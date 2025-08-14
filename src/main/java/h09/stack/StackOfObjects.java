@@ -7,8 +7,7 @@ import java.util.stream.IntStream;
 /**
  * An object of class {@link StackOfObjects} represents a data structure of type stack.
  */
-@SuppressWarnings("unchecked")
-public class StackOfObjects {
+public class StackOfObjects <T> {
 
     private int lastIndex = -1;
 
@@ -19,7 +18,7 @@ public class StackOfObjects {
      *
      * @param object the object
      */
-    public void push(Object object) {
+    public void push(T object) {
         increaseIfFull();
         objects[++lastIndex] = object;
     }
@@ -29,7 +28,7 @@ public class StackOfObjects {
      *
      * @return the top object
      */
-    public Object pop() {
+    public T pop() {
         checkIfEmpty();
         var e = get(lastIndex);
         lastIndex--;
@@ -42,9 +41,9 @@ public class StackOfObjects {
      * @param index the index
      * @return the object
      */
-    public Object get(int index) {
+    public T get(int index) {
         checkIfValid(index);
-        return objects[index];
+        return (T) objects[index];
     }
 
     /**
@@ -54,9 +53,9 @@ public class StackOfObjects {
      * @param objects the objects
      * @return the stack
      */
-    public static StackOfObjects of(Object... objects) {
-        StackOfObjects stack = new StackOfObjects();
-        for (Object object : objects) {
+    public static <O, I extends O> StackOfObjects<O> of(I... objects) {
+        StackOfObjects<O> stack = new StackOfObjects<>();
+        for (I object : objects) {
             stack.push(object);
         }
         return stack;

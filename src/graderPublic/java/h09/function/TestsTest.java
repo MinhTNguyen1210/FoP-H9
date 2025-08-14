@@ -1,6 +1,7 @@
 package h09.function;
 
 import h09.TUDa;
+import h09.room.LectureHall;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.mockito.MockedStatic;
@@ -9,6 +10,7 @@ import org.sourcegrade.jagr.api.rubric.TestForSubmission;
 
 import java.util.Collection;
 import java.util.List;
+import java.util.function.Predicate;
 import java.util.function.Supplier;
 
 import static org.mockito.ArgumentMatchers.anyInt;
@@ -48,7 +50,7 @@ public class TestsTest {
     @SuppressWarnings("unchecked")
     @Test
     public void testTestFilter() {
-        try (
+       try (
             MockedStatic<Assertions> assertionsMock = mockStatic(Assertions.class, CALLS_REAL_METHODS);
             MockedStatic<StackOfObjectsOperations> stackOperationsMock = mockStatic(
                 StackOfObjectsOperations.class,

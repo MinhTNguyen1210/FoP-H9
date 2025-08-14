@@ -17,13 +17,13 @@ public class StackOfObjectsOperations {
      * @param filter the filter
      * @return the output stack
      */
-    public static StackOfObjects filter(
-        StackOfObjects in,
-        Predicate filter
-    ) {
-        StackOfObjects out = new StackOfObjects();
+    public static <Y, X extends Y> StackOfObjects<Y> filter(
+        StackOfObjects<X> in,
+        Predicate<X> filter) {
+
+        StackOfObjects<Y> out = new StackOfObjects<>();
         while (in.numberOfObjects() > 0) {
-            Object element = in.pop();
+            X element = in.pop();
             if (filter.test(element)) {
                 out.push(element);
             }
@@ -38,19 +38,16 @@ public class StackOfObjectsOperations {
      * @param function the function
      * @return the output stack
      */
-    public static StackOfObjects map(
-        StackOfObjects in,
-        Function function
-    ) {
-        StackOfObjects out = new StackOfObjects();
-        while (in.numberOfObjects() > 0) {
-            Object from = in.pop();
-            Object to = function.apply(from);
+    public static <X,Y> StackOfObjects<Y> map(
+        StackOfObjects<? extends X> in,
+        Function<? super X,? extends Y> function
+    ){
+        StackOfObjects<Y> out= new StackOfObjects<>();
+        while (in.numberOfObjects() > 0){
+            X from  = in.pop();
+            Y to  = function.apply(from);
             out.push(to);
         }
         return out;
-    }
-
-    private StackOfObjectsOperations() {
     }
 }
